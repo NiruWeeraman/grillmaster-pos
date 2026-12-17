@@ -1,8 +1,10 @@
+// ===== Constants & Categories =====
 const categories = ['Burgers', 'Fries', 'Drinks'];
-
 const categoryIcons = { Burgers: 'burger', Fries: 'fries', Drinks: 'drink' };
+const STORAGE_KEY = 'grillmaster-pos-v2';
+const blankDraft = () => ({ items: {}, customerId: '', mode: 'Dine-in' });
 
-// [name, category, price(LKR minor units), description, badge?]
+// [name, category, price, description, badge?]
 const recipes = [
   ['The Classic', 'Burgers', 159000, 'Beef, cheddar, lettuce & house sauce', 'BESTSELLER'],
   ['Double Smash', 'Burgers', 219000, 'Two smashed patties, double cheese'],
@@ -36,10 +38,191 @@ const seedProducts = recipes.map(([name, category, price, description, badge], i
   available: true,
 }));
 
-const store = {
-  products: seedProducts,
-  customers: [],
-  orders: [],
-  next: 1,
-  draft: { items: {}, customerId: '', mode: 'Dine-in' },
+// ===== Load / Save =====
+function defaultStore() {
+  return {
+    products: seedProducts,
+    customers: [],
+    orders: [],
+    next: 1,
+    draft: blankDraft(),
+  };
+}
+
+function showStorageAlert() {
+  const el = document.getElementById('storage-alert');
+  if (el) el.hidden = false;
+}
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultStore();
+    const parsed = JSON.parse(raw);
+    // Basic shape validation
+    if (!parsed || !Array.isArray(parsed.products)) return defaultStore();
+    return {
+      products: parsed.products,
+      customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+      orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+      next: typeof parsed.next === 'number' ? parsed.next : 1,
+      draft: parsed.draft && typeof parsed.draft === 'object'
+        ? { items: parsed.draft.items || {}, customerId: parsed.draft.customerId || '', mode: parsed.draft.mode || 'Dine-in' }
+        : blankDraft(),
+    };
+  } catch {
+    showStorageAlert();
+    return defaultStore();
+  }
+}
+
+// Global store (auto-loaded at script execution)
+const store = loadStore();
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch {
+    showStorageAlert();
+  }
+}
+
+// ===== Product CRUD =====
+const getProducts = () => store.products;
+
+const addProduct = (data) => {
+  const product = {
+    id: crypto.randomUUID(),
+    name: data.name,
+    category: data.category,
+    price: Math.round(Number(data.price) * 100),
+    description: data.description || '',
+    image: data.image || '',
+    available: Boolean(data.available),
+    badge: data.badge || undefined,
+  };
+  store.products.push(product);
+  saveStore();
+  return product;
+};
+
+const updateProduct = (id, data) => {
+  const idx = store.products.findIndex((p) => p.id === id);
+  if (idx === -1) return null;
+  const updated = {
+    ...store.products[idx],
+    name: data.name,
+    category: data.category,
+    price: Math.round(Number(data.price) * 100),
+    description: data.description || '',
+    image: data.image || '',
+    available: Boolean(data.available),
+  };
+  store.products[idx] = updated;
+
+  // If product became unavailable, remove it from active draft cart
+  if (!updated.available && store.draft.items[updated.id]) {
+    delete store.draft.items[updated.id];
+  }
+  saveStore();
+  return updated;
+};
+
+const deleteProduct = (id) => {
+  store.products = store.products.filter((p) => p.id !== id);
+  delete store.draft.items[id];
+  saveStore();
+};
+
+// ===== Customer CRUD =====
+const getCustomers = () => store.customers;
+
+const addCustomer = (data) => {
+  const customer = {
+    id: crypto.randomUUID(),
+    name: data.name,
+    phone: data.phone || '',
+    email: data.email || '',
+  };
+  store.customers.push(customer);
+  saveStore();
+  return customer;
+};
+
+const updateCustomer = (id, data) => {
+  const idx = store.customers.findIndex((c) => c.id === id);
+  if (idx === -1) return null;
+  store.customers[idx] = {
+    ...store.customers[idx],
+    name: data.name,
+    phone: data.phone || '',
+    email: data.email || '',
+  };
+  saveStore();
+  return store.customers[idx];
+};
+
+const deleteCustomer = (id) => {
+  const target = store.customers.find((c) => c.id === id);
+  store.customers = store.customers.filter((c) => c.id !== id);
+
+  // Clear from draft if selected
+  if (store.draft.customerId === id) {
+    store.draft.customerId = '';
+  }
+
+  // Preserve name on historical orders, clear live customerId link
+  if (target) {
+    store.orders = store.orders.map((o) =>
+      o.customerId === id ? { ...o, customerId: '', customerName: target.name } : o
+    );
+  }
+  saveStore();
+};
+
+// ===== Order CRUD =====
+const getOrders = () => store.orders;
+
+const addOrder = (orderData) => {
+  const order = {
+    id: crypto.randomUUID(),
+    number: store.next,
+    lines: orderData.lines,
+    customerId: orderData.customerId || '',
+    customerName: orderData.customerName || '',
+    mode: orderData.mode || 'Dine-in',
+    date: new Date().toISOString(),
+    status: 'Completed',
+  };
+  store.orders.unshift(order);
+  store.next += 1;
+  store.draft = blankDraft();
+  saveStore();
+  return order;
+};
+
+const updateOrder = (id, data) => {
+  const idx = store.orders.findIndex((o) => o.id === id);
+  if (idx === -1) return null;
+  store.orders[idx] = {
+    ...store.orders[idx],
+    customerId: data.customerId,
+    customerName: data.customerName,
+    mode: data.mode,
+  };
+  saveStore();
+  return store.orders[idx];
+};
+
+const voidOrder = (id) => {
+  const idx = store.orders.findIndex((o) => o.id === id);
+  if (idx === -1) return null;
+  store.orders[idx].status = 'Voided';
+  saveStore();
+  return store.orders[idx];
+};
+
+const deleteOrder = (id) => {
+  store.orders = store.orders.filter((o) => o.id !== id);
+  saveStore();
 };
