@@ -38,8 +38,8 @@ A fully responsive, browser-based Point of Sale (POS) system designed for a fast
   - Orders include timestamp, customer, mode, line items, and computed totals
 
 - **Responsive Design**
-  - Fully usable on mobile (360px+), tablet, laptop, and desktop
-  - Adaptive navigation, card grids, modals, and touch-friendly targets (≥ 44px)
+  - Fully usable on mobile, tablet, laptop, and desktop
+  - Adaptive navigation, card grids, modals, and touch-friendly targets
 
 - **Data Persistence**
   - All data (products, customers, orders, next order number, active cart) is stored in the browser's `localStorage` under `grillmaster-pos-v2`
@@ -55,6 +55,8 @@ A fully responsive, browser-based Point of Sale (POS) system designed for a fast
 
 
 ## Project Structure
+
+```text
 
 grillmaster-pos/
 ├── index.html                # POS / Order Screen
@@ -77,3 +79,5 @@ grillmaster-pos/
 │   └── images/
 │       └── menu/             # Menu product images
 └── README.md
+
+```
