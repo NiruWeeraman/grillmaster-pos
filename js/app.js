@@ -255,7 +255,14 @@ if (customerSelect) {
 
 // ===== Init =====
 const init = () => {
-  // Prune any draft items that no longer exist or are unavailable
+  const today = $('#today');
+  if (today) {
+    today.textContent = new Date().toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+  }
   const validItems = {};
   for (const [id, qty] of Object.entries(store.draft.items)) {
     const p = store.products.find((x) => x.id === id && x.available);
