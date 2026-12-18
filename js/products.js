@@ -1,9 +1,9 @@
-// ===== State =====
+// State
 let query = '';
-let editingId = null;      // null = adding new, string = editing existing
+let editingId = null;     
 let pendingDeleteId = null;
 
-// ===== DOM refs =====
+// DOM refs
 const $ = (sel) => document.querySelector(sel);
 const grid = $('#grid');
 const emptyEl = $('#empty');
@@ -23,7 +23,7 @@ const closeConfirmBtn = $('#close-confirm');
 const cancelConfirmBtn = $('#cancel-confirm');
 const confirmActionBtn = $('#confirm-action');
 
-// ===== Render =====
+// Render
 const renderProducts = () => {
   const q = query.trim().toLowerCase();
   const products = store.products.filter((p) =>
@@ -94,7 +94,7 @@ const renderProducts = () => {
     .join('');
 };
 
-// ===== Modal: open for add / edit =====
+// Modal: open for add / edit
 const openProductModal = (product = null) => {
   editingId = product ? product.id : null;
   modalTitle.textContent = product ? 'Edit product' : 'Add product';
@@ -119,7 +119,7 @@ const closeProductModal = () => {
   editingId = null;
 };
 
-// ===== Form submit =====
+// Form submit
 productForm.addEventListener('submit', (e) => {
   e.preventDefault();
 
@@ -164,7 +164,7 @@ productForm.elements.price.addEventListener('input', (e) => {
   e.currentTarget.setCustomValidity('');
 });
 
-// ===== Delete flow =====
+// Delete flow
 const openConfirm = (product) => {
   pendingDeleteId = product.id;
   confirmTitle.textContent = 'Delete product?';
@@ -186,14 +186,14 @@ confirmActionBtn.addEventListener('click', () => {
   showToast('Product deleted.');
 });
 
-// ===== Button wiring =====
+// Button wiring
 addBtn.addEventListener('click', () => openProductModal());
 closeModalBtn.addEventListener('click', closeProductModal);
 cancelFormBtn.addEventListener('click', closeProductModal);
 closeConfirmBtn.addEventListener('click', closeConfirm);
 cancelConfirmBtn.addEventListener('click', closeConfirm);
 
-// ===== Grid event delegation =====
+// Grid event delegation
 grid.addEventListener('click', (e) => {
   const editBtn = e.target.closest('[data-edit]');
   if (editBtn) {
@@ -209,13 +209,13 @@ grid.addEventListener('click', (e) => {
   }
 });
 
-// ===== Search =====
+// Search
 searchInput.addEventListener('input', (e) => {
   query = e.target.value;
   renderProducts();
 });
 
-// ===== Init =====
+// Init
 document.addEventListener('DOMContentLoaded', () => {
   const today = $('#today');
   if (today) {

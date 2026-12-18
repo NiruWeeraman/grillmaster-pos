@@ -1,4 +1,4 @@
-/* ===== Nav ===== */
+/* Nav Bar */
 .main-nav {
   order: 3;
   width: 100%;
@@ -42,7 +42,7 @@
   color: var(--coal);
 }
 
-/* ===== POS grid ===== */
+/* POS grid */
 .pos-grid {
   display: grid;
   align-items: start;
@@ -56,7 +56,7 @@
 }
 .pos-menu { min-width: 0; }
 
-/* ===== Filter row ===== */
+/* Filter row */
 .filter-row {
   display: grid;
   gap: 0.75rem;
@@ -97,7 +97,7 @@
   color: var(--coal);
 }
 
-/* ===== Menu heading ===== */
+/* Menu heading */
 .menu-heading-row {
   display: flex;
   align-items: baseline;
@@ -119,7 +119,7 @@
   color: var(--muted);
 }
 
-/* ===== Product grid ===== */
+/* Product grid */
 .product-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -138,7 +138,7 @@
   .product-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 }
 
-/* ===== Product card ===== */
+/* Product card */
 .product-card {
   display: flex;
   flex-direction: column;
@@ -170,7 +170,7 @@
   object-fit: cover;
 }
 
-/* ===== Product image layers ===== */
+/* Product image layers */
 .product-image-main {
   position: absolute;
   inset: 0;
@@ -267,7 +267,7 @@
   color: var(--coal);
 }
 
-/* ===== Cart panel ===== */
+/* Cart panel */
 .cart-panel {
   min-width: 0;
   overflow: hidden;
@@ -514,7 +514,7 @@
   padding: 0 0.75rem;
 }
 
-/* ===== Mobile cart bar ===== */
+/* Mobile cart bar */
 .cart-bar {
   position: fixed;
   left: 0;
@@ -558,7 +558,7 @@
   overflow-wrap: anywhere;
 }
 
-/* ===== Toast ===== */
+/* Toast */
 .toast {
   position: fixed;
   right: 1rem;

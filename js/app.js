@@ -1,8 +1,8 @@
-// ===== State =====
+// State
 let category = 'All Items';
 let query = '';
 
-// ===== DOM refs =====
+// DOM refs
 const $ = (sel) => document.querySelector(sel);
 const productGrid = $('#product-grid');
 const menuHeading = $('#menu-heading');
@@ -19,7 +19,7 @@ const cartPanel = $('#cart-panel');
 const cartOrderNoEl = document.querySelector('.cart-order-no');
 const modeButtons = document.querySelectorAll('.mode-toggle button');
 
-// ===== Derived data =====
+// Derived data
 const cartLines = () => {
   const items = store.draft.items;
   return Object.entries(items).flatMap(([id, qty]) => {
@@ -39,7 +39,7 @@ const visibleProducts = () => {
     .sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category));
 };
 
-// ===== Render: product grid =====
+// Render: product grid
 const renderProducts = () => {
   const items = visibleProducts();
   menuHeading.textContent = category === 'All Items' ? 'Menu Items' : category;
@@ -79,7 +79,7 @@ const renderProducts = () => {
     .join('');
 };
 
-// ===== Render: cart =====
+// Render: cart
 const renderCart = () => {
   const lines = cartLines();
   const count = cartQty();
@@ -129,7 +129,7 @@ const renderCart = () => {
     </ul>`;
 };
 
-// ===== Cart actions =====
+// Cart actions
 const change = (id, delta) => {
   const items = { ...store.draft.items };
   const qty = (items[id] ?? 0) + delta;
@@ -152,7 +152,7 @@ const setMode = (mode) => {
   modeButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode));
 };
 
-// ===== Checkout =====
+// Checkout
 const checkout = () => {
   const lines = cartLines();
   if (!lines.length) return;
@@ -177,7 +177,7 @@ const checkout = () => {
   showToast(`Order ${orderNo(order.number)} completed.`, { belowBar: true });
 };
 
-// ===== Event delegation =====
+// Event delegation
 document.addEventListener('click', (e) => {
   const add = e.target.closest('[data-add]');
   if (add) {
@@ -213,13 +213,13 @@ modeButtons.forEach((b) => {
   b.addEventListener('click', () => setMode(b.dataset.mode));
 });
 
-// ===== Search =====
+// Search
 $('#search').addEventListener('input', (e) => {
   query = e.target.value;
   renderProducts();
 });
 
-// ===== Mobile cart modal =====
+// Mobile cart modal
 const cartModal = $('#cart-modal');
 $('#open-cart').addEventListener('click', () => {
   const slot = $('#cart-modal-slot');
@@ -253,7 +253,7 @@ if (customerSelect) {
   });
 }
 
-// ===== Init =====
+// Init
 const init = () => {
   const today = $('#today');
   if (today) {

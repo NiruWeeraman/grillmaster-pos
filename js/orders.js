@@ -1,10 +1,10 @@
-// ===== State =====
+// State
 let query = '';
 let statusFilter = 'All statuses';
 let editingId = null;
-let confirmAction = null; // callback for the confirm dialog
+let confirmAction = null;
 
-// ===== DOM refs =====
+// DOM refs
 const $ = (sel) => document.querySelector(sel);
 const grid = $('#grid');
 const emptyEl = $('#empty');
@@ -31,7 +31,7 @@ const customerName = (order) =>
   order.customerName ||
   'Walk-in customer';
 
-// ===== Render =====
+// Render
 const renderOrders = () => {
   const q = query.trim().toLowerCase();
   const orders = store.orders
@@ -115,12 +115,12 @@ const renderOrders = () => {
   }).join('');
 };
 
-// ===== Modal: Edit order details =====
+// Modal: Edit order details
 const openOrderModal = (order) => {
   editingId = order.id;
   orderModalTitle.textContent = `Edit order ${orderNo(order.number)}`;
 
-  // Build customer dropdown (handle deleted/archived customers)
+  // Build customer dropdown
   const currentCustomerExists = store.customers.some((c) => c.id === order.customerId);
   const archivedOption =
     order.customerName && !currentCustomerExists
@@ -151,7 +151,7 @@ const closeOrderModal = () => {
   editingId = null;
 };
 
-// ===== Form submit: save order details =====
+// Form submit: save order details
 orderForm.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!editingId) return;
@@ -162,7 +162,6 @@ orderForm.addEventListener('submit', (e) => {
   if (!order) return;
 
   if (selected === 'archived') {
-    // Keep the archived customer name, just update mode
     updateOrder(editingId, {
       customerId: order.customerId,
       customerName: order.customerName,
@@ -182,7 +181,7 @@ orderForm.addEventListener('submit', (e) => {
   renderOrders();
 });
 
-// ===== Confirm dialog helper =====
+// Confirm dialog helper
 const openConfirm = ({ title, text, label, action }) => {
   confirmTitle.textContent = title;
   confirmText.textContent = text;
@@ -201,7 +200,7 @@ confirmActionBtn.addEventListener('click', () => {
   closeConfirm();
 });
 
-// ===== Grid event delegation =====
+// Grid event delegation
 grid.addEventListener('click', (e) => {
   const editBtn = e.target.closest('[data-edit]');
   if (editBtn) {
@@ -245,13 +244,13 @@ grid.addEventListener('click', (e) => {
   }
 });
 
-// ===== Modal button wiring =====
+// Modal button wiring
 closeModalBtn.addEventListener('click', closeOrderModal);
 cancelFormBtn.addEventListener('click', closeOrderModal);
 closeConfirmBtn.addEventListener('click', closeConfirm);
 cancelConfirmBtn.addEventListener('click', closeConfirm);
 
-// ===== Init =====
+// Init
 document.addEventListener('DOMContentLoaded', () => {
   const today = $('#today');
   if (today) {

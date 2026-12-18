@@ -1,4 +1,4 @@
-// ===== Currency =====
+// Currency
 const LKR = new Intl.NumberFormat('en-LK', {
   style: 'currency',
   currency: 'LKR',
@@ -6,16 +6,16 @@ const LKR = new Intl.NumberFormat('en-LK', {
 });
 const money = (minorUnits) => LKR.format(minorUnits / 100).replace(/\.00$/, '');
 
-// ===== Order number =====
+// Order number
 const orderNo = (n) => '#' + String(n).padStart(4, '0');
 
-// ===== Totals (no tax) =====
+// Totals
 const totals = (lines) => {
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
   return { subtotal, total: subtotal };
 };
 
-// ===== Icons (from App.tsx) =====
+// Icons
 const icons = {
   flame: 'M12 22c-4 0-7-2.8-7-6.7 0-2.7 1.5-4.7 3.2-6.2-.1 2.1 1 3.1 1 3.1C12.4 9.3 13 5.9 12 2c4.3 2.3 7 7.7 7 12.6 0 4.1-2.9 7.4-7 7.4Z M12 22c-1.7 0-3-1.2-3-2.9 0-1.4.9-2.8 3-4.4 2.1 1.6 3 3 3 4.4 0 1.7-1.3 2.9-3 2.9Z',
   pos: 'M3 4h18v12H3z M8 21h8 M12 16v5 M7 8h3m-3 4h6',
@@ -45,7 +45,7 @@ const icons = {
 const icon = (name, size = 20, className = '') =>
   `<svg aria-hidden="true" class="shrink-0 ${className}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name] || ''}"/></svg>`;
 
-// ===== Product image with fallback + tall-image blur =====
+// Product image with fallback + tall-image blur
 const TALL_IMAGE_RE = /^menu-(?:9|1[0-8])\.webp$/;
 const assetBase = () => window.ASSET_BASE || './assets/images/menu/';
 
@@ -77,7 +77,7 @@ const productImageHTML = (product) => {
     </div>`;
 };
 
-// ===== Toast =====
+// Toast
 let toastTimer;
 const showToast = (message, { belowBar = false } = {}) => {
   const el = document.getElementById('toast');
@@ -89,7 +89,7 @@ const showToast = (message, { belowBar = false } = {}) => {
   toastTimer = setTimeout(() => { el.hidden = true; }, 4500);
 };
 
-// ===== Escape HTML =====
+// Escape HTML
 const esc = (s) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -98,7 +98,7 @@ const esc = (s) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-// ===== Hydrate [data-icon] spans =====
+// Hydrate [data-icon] spans
 const hydrateIcons = () => {
   document.querySelectorAll('[data-icon]').forEach((el) => {
     if (el.dataset.hydrated) return;

@@ -1,4 +1,4 @@
-// ===== Constants & Categories =====
+// Constants & Categories
 const categories = ['Burgers', 'Fries', 'Drinks'];
 const categoryIcons = { Burgers: 'burger', Fries: 'fries', Drinks: 'drink' };
 const STORAGE_KEY = 'grillmaster-pos-v2';
@@ -38,7 +38,7 @@ const seedProducts = recipes.map(([name, category, price, description, badge], i
   available: true,
 }));
 
-// ===== Load / Save =====
+// Load / Save
 function defaultStore() {
   return {
     products: seedProducts,
@@ -76,7 +76,7 @@ function loadStore() {
   }
 }
 
-// Global store (auto-loaded at script execution)
+// Global store
 const store = loadStore();
 
 function saveStore() {
@@ -87,7 +87,7 @@ function saveStore() {
   }
 }
 
-// ===== Product CRUD =====
+// Product CRUD
 const getProducts = () => store.products;
 
 const addProduct = (data) => {
@@ -134,7 +134,7 @@ const deleteProduct = (id) => {
   saveStore();
 };
 
-// ===== Customer CRUD =====
+// Customer CRUD
 const getCustomers = () => store.customers;
 
 const addCustomer = (data) => {
@@ -180,7 +180,7 @@ const deleteCustomer = (id) => {
   saveStore();
 };
 
-// ===== Order CRUD =====
+// Order CRUD
 const getOrders = () => store.orders;
 
 const addOrder = (orderData) => {
